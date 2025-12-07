@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainbow Rays Learning Centre - Quality Education Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* === BRANDING GUIDE VARIABLES === */
+        :root {
+            /* Color Palette */
+            --primary-blue: #1e3a8a;
+            --primary-blue-dark: #1e40af;
+            --primary-blue-light: #3b82f6;
+            --primary-extra-light: #dbeafe;
+            --secondary-orange: #f59e0b;
+            --secondary-orange-dark: #d97706;
+            --accent-green: #10b981;
+            --light-bg: #f8fafc;
+            --dark-text: #1e293b;
+            --medium-text: #334155;
+            --light-text: #64748b;
+            --white: #ffffff;
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+            --gradient-light: linear-gradient(135deg, var(--primary-extra-light), #e0f2fe);
+            --gradient-accent: linear-gradient(135deg, var(--secondary-orange), var(--accent-green));
+            
+            /* Typography */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            
+            /* Spacing System (8px grid) */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-xxl: 64px;
+            --space-section: 100px;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            
+            /* Transitions */
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* === BASE STYLES === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--medium-text);
+            background-color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+            font-weight: 400;
+            font-size: 16px;
+            letter-spacing: 0.01em;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--dark-text);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        section {
+            padding: var(--space-section) 0;
+        }
+
+        /* === HEADER SECTION - REDESIGNED === */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: var(--space-sm) 0;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .logo-img {
+            height: 80px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            letter-spacing: 0.5px;
+        }
+
+        .logo-subtext {
+            font-size: 0.75rem;
+            color: var(--secondary-orange);
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            display: block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: var(--space-lg);
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            color: var(--medium-text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            padding: var(--space-xs) 0;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        nav ul li a i {
+            margin-right: var(--space-xs);
+            font-size: 1rem;
+            width: 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        nav ul li a:hover i {
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            cursor: pointer;
+        }
+
+        /* === HERO SECTION - REDESIGNED === */
+        .hero {
+            height: 85vh;
+            min-height: 650px;
+            position: relative;
+            overflow: hidden;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: var(--space-xl);
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: var(--space-md);
+            color: var(--white);
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-xl);
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .btn-container {
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-sm) var(--space-xl);
+            background: var(--secondary-orange);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            background: var(--secondary-orange-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--white);
+            margin-left: var(--space-md);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        /* === SLIDESHOW SECTION - REDESIGNED === */
+        .slideshow-container {
+            max-width: 1100px;
+            position: relative;
+            margin: var(--space-xxl) auto;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .mySlides {
+            display: none;
+        }
+
+        .mySlides img {
+            width: 100%;
+            vertical-align: middle;
+            height: 550px;
+            object-fit: cover;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+            color: var(--white);
+            width: 100%;
+            padding: var(--space-xl);
+            text-align: center;
+        }
+
+        .slide-content h2 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .slide-content p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: 60px;
+            height: 60px;
+            padding: var(--space-sm);
+            margin-top: -30px;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.5rem;
+            transition: var(--transition);
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .prev {
+            left: 25px;
+        }
+
+        .next {
+            right: 25px;
+        }
+
+        .prev:hover, .next:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+            transform: scale(1.1);
+        }
+
+        .dots {
+            text-align: center;
+            padding: var(--space-lg) 0;
+        }
+
+        .dot {
+            cursor: pointer;
+            height: 16px;
+            width: 16px;
+            margin: 0 10px;
+            background-color: #cbd5e1;
+            border-radius: 50%;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .active, .dot:hover {
+            background: var(--gradient-primary);
+            transform: scale(1.2);
+        }
+
+        /* === MISSION & VALUES SECTION - REDESIGNED === */
+        .mission-values {
+            padding: var(--space-section) 0;
+            background: var(--light-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.05;
+            animation: float-shapes 15s infinite linear;
+        }
+
+        .shape-1 {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-blue);
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            background: var(--secondary-orange);
+            top: 20%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        .shape-3 {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-green);
+            bottom: 30%;
+            left: 15%;
+            animation-delay: 6s;
+        }
+
+        .shape-4 {
+            width: 120px;
+            height: 120px;
+            background: var(--primary-blue-light);
+            bottom: 15%;
+            right: 5%;
+            animation-delay: 9s;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--space-xxl);
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            padding-bottom: var(--space-md);
+            position: relative;
+            color: var(--primary-blue);
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-primary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: var(--space-lg) auto 0;
+            color: var(--light-text);
+            font-size: 1.15rem;
+            line-height: 1.7;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-xxl);
+            position: relative;
+            z-index: 1;
+        }
+
+        .value-card {
+            background: var(--white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .value-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .value-icon {
+            font-size: 4rem;
+            color: var(--primary-blue);
+            margin-bottom: var(--space-lg);
+            background: var(--gradient-light);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-lg);
+            transition: var(--transition);
+        }
+
+        .value-card:hover .value-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: var(--gradient-primary);
+            color: var(--white);
+        }
+
+        .value-content h3 {
+            font-size: 1.75rem;
+            margin-bottom: var(--space-md);
+            color: var(--primary-blue);
+        }
+
+        .value-content p {
+            color: var(--medium-text);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* === SERVICES SECTION - REDESIGNED === */
+        .services {
+            padding: var(--space-section) 0;
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--space-xl);
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+            border: 1px solid #f1f5f9;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .service-img {
+            height: 220px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .service-content {
+            padding: var(--space-xl);
+        }
+
+        .service-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: var(--space-sm);
+            color: var(--primary-blue);
+        }
+
+        .service-content p {
+            margin-bottom: var(--space-lg);
+            color: var(--medium-text);
+            line-height: 1.7;
+        }
+
+        .service-content .btn {
+            background: var(--primary-blue);
+        }
+
+        .service-content .btn:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        /* === TESTIMONIALS SECTION - REDESIGNED === */
+        .testimonials {
+            padding: var(--space-section) 0;
+            background: var(--gradient-light);
+            position: relative;
+        }
+
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%231e3a8a' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: var(--space-xl);
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            transition: var(--transition);
+            border: 1px solid #f1f5f9;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .testimonial-card:before {
+            content: '"';
+            font-size: 6rem;
+            color: var(--primary-blue-light);
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            opacity: 0.1;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: var(--space-lg);
+            color: var(--medium-text);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .testimonial-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-right: var(--space-md);
+            flex-shrink: 0;
+        }
+
+        .testimonial-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+            color: var(--primary-blue);
+        }
+
+        .testimonial-info p {
+            font-size: 0.95rem;
+            color: var(--light-text);
+        }
+
+        /* === ABOUT SECTION - REDESIGNED TO MATCH SCREENSHOT === */
+        .about {
+            padding: var(--space-section) 0;
+            background: var(--white);
+            position: relative;
+        }
+
+        .about-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto var(--space-xxl);
+        }
+
+        .about-intro h1 {
+            font-size: 2.8rem;
+            margin-bottom: var(--space-md);
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .about-intro p {
+            font-size: 1.2rem;
+            color: var(--medium-text);
+            line-height: 1.7;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .about-services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-xl);
+        }
+
+        .about-service-card {
+            background: var(--white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: var(--transition);
+            border-top: 4px solid var(--primary-blue);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .about-service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-lg);
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        .about-service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-sm);
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .about-service-card p {
+            color: var(--medium-text);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .about-details {
+            margin-top: var(--space-xxl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xxl);
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: var(--space-lg);
+            color: var(--primary-blue);
+        }
+
+        .about-text p {
+            margin-bottom: var(--space-lg);
+            color: var(--medium-text);
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .about-features {
+            margin: var(--space-lg) 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: var(--space-md);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-green);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: var(--space-md);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .about-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            padding: var(--space-xl);
+            text-align: center;
+            position: relative;
+        }
+
+        .about-image i {
+            font-size: 6rem;
+            margin-bottom: var(--space-lg);
+            opacity: 0.9;
+        }
+
+        .about-image h3 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-md);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .about-image p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* === TEAM SECTION - UPDATED WITH CLEAN UI (NO IMAGES) === */
+        .team-section {
+            padding: var(--space-section) 0;
+            background: var(--light-bg);
+        }
+
+        .directors-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-xl);
+            margin-bottom: var(--space-xxl);
+        }
+
+        .team-members-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-xl);
+        }
+
+        .team-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: var(--space-xl);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-lg);
+            color: var(--white);
+            font-size: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .team-card:hover .team-avatar {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .team-avatar::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .team-card:hover .team-avatar::before {
+            transform: translateX(100%);
+        }
+
+        .team-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .team-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .team-content h3 {
+            font-size: 1.5rem;
+            margin: var(--space-lg) 0 var(--space-xs);
+            color: var(--primary-blue);
+        }
+
+        .team-role {
+            color: var(--secondary-orange);
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .team-experience {
+            background: var(--primary-extra-light);
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-md);
+            margin: 0 auto var(--space-sm);
+            display: inline-block;
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+        }
+
+        .team-content p {
+            color: var(--medium-text);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-top: auto;
+            text-align: center;
+        }
+
+        /* === ENGAGEMENT SECTION - REDESIGNED === */
+        .engagement {
+            padding: var(--space-section) 0;
+            background: var(--white);
+        }
+
+        .engagement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-xxl);
+        }
+
+        .engagement-card {
+            background: var(--white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .engagement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .engagement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .engagement-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: var(--space-md);
+            background: var(--gradient-light);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .engagement-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-sm);
+            color: var(--primary-blue);
+        }
+
+        .engagement-content p {
+            color: var(--medium-text);
+            line-height: 1.7;
+        }
+
+        /* === PROCESS SECTION - REDESIGNED === */
+        .process {
+            padding: var(--space-section) 0;
+            background: var(--light-bg);
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: var(--space-xxl);
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: var(--gradient-primary);
+            z-index: 1;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto var(--space-md);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .step-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: var(--space-sm);
+            color: var(--primary-blue);
+        }
+
+        .step-content p {
+            color: var(--medium-text);
+            line-height: 1.7;
+            max-width: 250px;
+            margin: 0 auto;
+        }
+
+        /* === PARTNERSHIP SECTION - REDESIGNED === */
+        .partnership {
+            padding: var(--space-section) 0;
+            background: var(--white);
+        }
+
+        .partnership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-xxl);
+        }
+
+        .partnership-card {
+            background: var(--white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .partnership-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .partnership-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: var(--space-md);
+            background: var(--gradient-light);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-md);
+        }
+
+        /* === CONTACT SECTION - REDESIGNED === */
+        .google-form-section {
+            padding: var(--space-section) 0;
+            background: var(--light-bg);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .form-box {
+            background: var(--white);
+            padding: var(--space-xxl) var(--space-xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            border-top: 5px solid var(--secondary-orange);
+        }
+
+        .form-box h3 {
+            font-size: 2rem;
+            margin-bottom: var(--space-md);
+            color: var(--primary-blue);
+        }
+
+        .form-box p {
+            margin-bottom: var(--space-xl);
+            color: var(--medium-text);
+            font-size: 1.1rem;
+        }
+
+        .form-box .btn {
+            padding: var(--space-lg) 50px;
+            font-size: 1.1rem;
+        }
+
+        /* === CTA SECTION - REDESIGNED === */
+        .cta {
+            padding: var(--space-section) 0;
+            background: var(--gradient-primary);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-md);
+            color: var(--white);
+        }
+
+        .cta p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto var(--space-xl);
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+
+        .cta .btn {
+            background: var(--white);
+            color: var(--primary-blue);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta .btn:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            background: #f0f0f0;
+        }
+
+        /* === FOOTER SECTION - REDESIGNED === */
+        footer {
+            background: var(--dark-text);
+            color: var(--white);
+            padding: var(--space-section) 0 var(--space-xl);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-xxl);
+            margin-bottom: var(--space-xxl);
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-lg);
+            position: relative;
+            padding-bottom: var(--space-sm);
+            color: var(--white);
+        }
+
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary-orange);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info li i {
+            margin-right: var(--space-md);
+            color: var(--secondary-orange);
+            font-size: 1.1rem;
+            width: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-orange);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--space-sm);
+            margin-top: var(--space-lg);
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary-orange);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--space-xl);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fade {
+            from {opacity: .4}
+            to {opacity: 1}
+        }
+
+        @keyframes float-shapes {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-30px) rotate(120deg);
+            }
+            66% {
+                transform: translateY(20px) rotate(240deg);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 1140px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: var(--space-xxl);
+            }
+            
+            .about-image {
+                order: -1;
+                height: 350px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+                gap: var(--space-xl);
+            }
+            
+            .process-steps::before {
+                display: none;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-intro h1 {
+                font-size: 2.3rem;
+            }
+
+            .directors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-members-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: var(--space-md);
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: var(--space-md);
+            }
+            
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .services-grid, .testimonial-grid, .partnership-grid, .team-members-grid, .engagement-grid, .about-services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-container {
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-sm);
+                align-items: center;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+            
+            .hero {
+                height: 80vh;
+                min-height: 600px;
+            }
+            
+            .logo-img {
+                height: 70px;
+            }
+            
+            .logo-text {
+                font-size: 1.25rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: var(--space-md);
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: var(--space-sm);
+            }
+            
+            .about-intro h1 {
+                font-size: 2rem;
+            }
+            
+            .about-intro p {
+                font-size: 1.1rem;
+            }
+
+            .team-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2rem;
+            }
+
+            .directors-grid {
+                gap: var(--space-lg);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo-text {
+                font-size: 1.1rem;
+            }
+            
+            .hero {
+                height: 75vh;
+                min-height: 550px;
+            }
+            
+            .slide-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .slide-content p {
+                font-size: 1.05rem;
+            }
+            
+            section {
+                padding: 80px 0;
+            }
+            
+            .cta h2, .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .about-intro h1 {
+                font-size: 1.8rem;
+            }
+            
+            .about-text h2 {
+                font-size: 1.8rem;
+            }
+            
+            .about-service-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 1.8rem;
+            }
+            
+            .about-service-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .about-image i {
+                font-size: 4rem;
+            }
+
+            .about-image h3 {
+                font-size: 1.8rem;
+            }
+
+            .team-content h3 {
+                font-size: 1.3rem;
+            }
+
+            .team-avatar {
+                width: 90px;
+                height: 90px;
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="rainbow Rays white bg.jpg" alt="Rainbow Rays Learning Centre" class="logo-img">
+                <div>
+                    <div class="logo-text">Rainbow Rays Learning Centre</div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li><a href="#services"><i class="fas fa-cogs"></i> Services</a></li>
+                    <li><a href="#team"><i class="fas fa-users"></i> Our Team</a></li>
+                    <li><a href="#contact"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Empowering Education Through Innovation</h1>
+            <p>Bright beginning affordable learning .</p>
+            <div class="btn-container">
+                <a href="#contact" class="btn">Get Started</a>
+                <a href="#about" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slideshow Section -->
+    <div class="slideshow-container">
+        <div class="mySlides fade">
+            <img src="IMG_7784.png" alt="Classroom Learning">
+            <div class="slide-content">
+                <h2>Transform Education with Rainbow Rays</h2>
+                <p>Experience the transformative power of quality education. Partner with us to enhance your existing school or start a new preschool.</p>
+            </div>
+        </div>
+
+        <div class="mySlides fade">
+            <img src="IMG_7792.jpeg" alt="Teacher Training">
+            <div class="slide-content">
+                <h2>Comprehensive Teacher Training</h2>
+                <p>Equip teachers with innovative methodologies and practical skills to excel in modern classrooms.</p>
+            </div>
+        </div>
+
+        <div class="mySlides fade">
+            <img src="IMG_7794.jpeg" alt="Preschool Education">
+            <div class="slide-content">
+                <h2>Start Your Own Preschool</h2>
+                <p>Create an engaging, child-centered learning environment that stands out in your community.</p>
+            </div>
+        </div>
+
+        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1)">&#10095;</a>
+    </div>
+    <div class="dots">
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+    </div>
+
+    <!-- Mission & Values Section -->
+    <section class="mission-values" id="mission">
+        <div class="mission-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Mission & Values</h2>
+                <p>Driving educational transformation with a focus on holistic development and equity</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="value-content">
+                        <h3>Holistic Development</h3>
+                        <p>Focused on building well-rounded learners through tailored, child-centric experiences that nurture both academic and personal growth.</p>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div class="value-content">
+                        <h3>Education Equity</h3>
+                        <p>Dedicated to extending premium educational standards to underserved regions across India, ensuring quality learning for all.</p>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="value-content">
+                        <h3>Innovation</h3>
+                        <p>Empowering educators with modern methodologies and practical techniques to create engaging, effective learning environments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive educational solutions designed to empower educators and transform learning environments</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Start Your Own Preschool</h3>
+                        <p>Launch a quality preschool with our expert guidance and support. We provide comprehensive "Start Your Own Preschool" package including setup guidance, curriculum design, infrastructure planning, and launch-day support.</p>
+                        <a href="#contact" class="btn">Learn More</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Teacher Training Programmes</h3>
+                        <p>Elevate your educators with targeted training programs equipping them with practical and innovative classroom techniques to spark engagement and learning excellence.</p>
+                        <a href="#contact" class="btn">Learn More</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>School Empowerment Programme</h3>
+                        <p>Through our School Empowerment Programme (SEP), schools receive strategic planning, teacher training, resource optimization, and ongoing advisory support, transforming them into modern, high-performing institutions.</p>
+                        <a href="#contact" class="btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partnership Benefits Section -->
+    <section class="partnership" id="partnership">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Partner With Us?</h2>
+                <p>Discover the unique advantages of working with Rainbow Rays Learning Centre</p>
+            </div>
+            <div class="partnership-grid">
+                <div class="partnership-card">
+                    <div class="partnership-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Deep Domain Expertise</h3>
+                    <p>Specialized in rural and small-town education models with proven methodologies that work in diverse educational contexts.</p>
+                </div>
+                
+                <div class="partnership-card">
+                    <div class="partnership-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>End-to-End Support</h3>
+                    <p>From preschool launch to system-wide transformation, we provide comprehensive support at every stage of your educational journey.</p>
+                </div>
+                
+                <div class="partnership-card">
+                    <div class="partnership-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>Tailored Solutions</h3>
+                    <p>Programs customized to local needs and capacities, ensuring relevance and effectiveness in your specific context.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What People Say</h2>
+                <p>Hear from educators and administrators who have experienced the Rainbow Rays difference</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Rainbow Rays Learning Centre has significantly impacted our school's educational journey. The personalized support and tailored services have fostered growth and enthusiasm, helping our students and teachers thrive."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar"><i class="fas fa-user"></i></div>
+                        <div class="testimonial-info">
+                            <h4>Mr. Veerendra Patel</h4>
+                            <p>Principal, Maharshi Volya Kendra</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"I am impressed by Rainbow Rays Learning Centre's innovative trainings for teachers. Their commitment and expertise are a testament to the high-quality training provided by RRLC."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar"><i class="fas fa-user"></i></div>
+                        <div class="testimonial-info">
+                            <h4>Ms. Anjali Joshi</h4>
+                            <p>Asst. Teacher, Maharshi Volya Kendra</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section - UPDATED TO MATCH SCREENSHOT -->
+    <section class="about" id="about">
+        <div class="container">
+            <!-- Main Title Section -->
+            <div class="about-intro">
+                <h1>Transforming Education in Hubli and Beyond</h1>
+                <p>Delivering quality education services to empower learners and educators across Karnataka</p>
+            </div>
+            
+            <!-- Services Grid - Like the screenshot -->
+            <div class="about-services-grid">
+                <div class="about-service-card">
+                    <div class="about-service-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <h3>Preschool Setup</h3>
+                    <p>Complete guidance and support for establishing high-quality preschools with modern educational approaches.</p>
+                </div>
+                
+                <div class="about-service-card">
+                    <div class="about-service-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Teacher Training</h3>
+                    <p>Comprehensive training programs to equip educators with innovative teaching methodologies and classroom techniques.</p>
+                </div>
+                
+                <div class="about-service-card">
+                    <div class="about-service-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>School Partnerships</h3>
+                    <p>Strategic collaborations with schools to enhance educational quality and implement effective learning systems.</p>
+                </div>
+            </div>
+            
+            <!-- Company Details Section -->
+            <div class="about-details">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>About Rainbow Rays Learning Centre</h2>
+                        <p>Founded on July 31, 2024 (registered as Rainbow Rays Learning Centre Private Limited in Karnataka), Rainbow Rays Learning Centre is on a mission to deliver high-quality educational services tailored to small cities and rural communities, empowering both learners and educators with modern methodologies.</p>
+                        <p>Based in Hubli, our vision is to transform education through innovation and empower educators with the tools and training they need to excel in modern classrooms.</p>
+                        
+                        <div class="about-features">
+                            <div class="feature-item">
+                                <div class="feature-icon"><i class="fas fa-child"></i></div>
+                                <div>Holistic Development: Focused on building well-rounded learners through tailored, child-centric experiences</div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                                <div>Education Equity: Dedicated to extending premium educational standards to underserved regions across India</div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon"><i class="fas fa-gavel"></i></div>
+                                <div>Legal Status: Registered as a Private Limited Company under ROC Bangalore, authorized capital ₹10 Lakh, paid-up ₹1 Lakh</div>
+                            </div>
+                        </div>
+                        
+                        <a href="#contact" class="btn">Get in Touch</a>
+                    </div>
+                    <div class="about-image">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Empowering Educators</h3>
+                        <p>Transforming Classrooms<br>Building Futures</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section - UPDATED WITH CLEAN UI (NO IMAGES) -->
+    <section class="team-section" id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meet Our Team</h2>
+                <p>Meet the dedicated professionals behind Rainbow Rays Learning Centre</p>
+            </div>
+            
+            <!-- Directors Section -->
+            <div class="directors-grid">
+                <!-- Director 1 -->
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="team-content">
+                        <h3>Mrs. Kirti Patil</h3>
+                        <span class="team-role">Director</span>
+                        <p>Oversees financial operations, accounts management, and organizational administration. Ensures smooth financial functioning and resource management across all company activities.</p>
+                    </div>
+                </div>
+                
+                <!-- Director 2 -->
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="team-content">
+                        <h3>Sudharm Basapur</h3>
+                        <span class="team-role">Director</span>
+                        <p>Experienced education leader with 15+ years in school administration and teacher training. Brings strategic direction and practical vision to transform education.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Members Section -->
+            <div class="team-members-grid">
+                <!-- Team Member 1 -->
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="team-content">
+                        <h3>Almas S R</h3>
+                        <span class="team-role">Teacher Trainer</span>
+                        <p>Specializes in conducting engaging workshops and promoting creative, child-centred teaching methods with strong communication skills.</p>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="team-content">
+                        <h3>Akshata V. Saraganachari</h3>
+                        <span class="team-role">Teacher Trainer</span>
+                        <p>Conducts effective workshops and mentors teachers in creative classroom strategies with strong adaptability and problem-solving skills.</p>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="team-content">
+                        <h3>Nandini S</h3>
+                        <span class="team-role">Digital Content & Marketing Specialist</span>
+                        <p>Develops engaging digital learning materials and strengthens school branding with expertise in graphic design and digital storytelling.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engagement Pathways Section -->
+    <section class="engagement" id="engagement">
+        <div class="container">
+            <div class="section-title">
+                <h2>Engagement Pathways</h2>
+                <p>Discover how you can partner with Rainbow Rays Learning Centre</p>
+            </div>
+            <div class="engagement-grid">
+                <div class="engagement-card">
+                    <div class="engagement-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="engagement-content">
+                        <h3>School Administrators</h3>
+                        <p>Launch new preschools or participate in our School Empowerment Programme to transform your educational institution into a modern, high-performing center of learning.</p>
+                    </div>
+                </div>
+                
+                <div class="engagement-card">
+                    <div class="engagement-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="engagement-content">
+                        <h3>Teachers & Educators</h3>
+                        <p>Join our training cohorts to elevate classroom delivery with innovative teaching methodologies and practical classroom techniques.</p>
+                    </div>
+                </div>
+                
+                <div class="engagement-card">
+                    <div class="engagement-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="engagement-content">
+                        <h3>Preschool Owners</h3>
+                        <p>Grow or upgrade your preschool with RRLC's turnkey support, including curriculum design, infrastructure planning, and operational guidance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Process</h2>
+                <p>Simple steps to transform your educational institution</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Consultation Call</h3>
+                        <p>Schedule an initial discussion to share your goals, challenges, and needs with our education experts.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Proposal Development</h3>
+                        <p>Receive a detailed, customized plan with phases, timelines, and budgets tailored to your specific requirements.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Pilot Implementation</h3>
+                        <p>Start with pilot schools or workshops, followed by scale-up pathways for sustainable educational transformation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="google-form-section" id="contact">
+        <div class="container">
+            <div class="form-container">
+                <div class="form-box">
+                    <h3>Interested in Partnering With Us?</h3>
+                    <p>Fill out our form to get started on your educational transformation journey</p>
+                    <a href="https://forms.gle/8buRcBQMSeSRek9E9" class="btn" target="_blank">Enquire Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Transform Your Educational Institution?</h2>
+            <p>Join the many schools and educators who have experienced the Rainbow Rays difference. Contact us today to learn more about our programmes.</p>
+            <a href="#contact" class="btn">Get in Touch</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Hubli, Karnataka, India</li>
+                        <li><i class="fas fa-phone"></i> +91 9148622276</li>
+                        <li><i class="fas fa-envelope"></i> info@rainbowrayslearning.com</li>
+                        <li><i class="fas fa-clock"></i> Monday - Friday: 9AM - 6PM</li>
+                        <li><i class="fas fa-clock"></i> Saturday: 9AM - 1PM</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/17LEwCirHa/?mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/rainbowrays.learningcentre?igsh=aHY1YjV0enM4M3Bp&utm_source=qr"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services">Start Your Own Preschool</a></li>
+                        <li><a href="#services">Teacher Training Programmes</a></li>
+                        <li><a href="#services">School Empowerment Programme</a></li>
+                        <li><a href="#engagement">Engagement Pathways</a></li>
+                        <li><a href="#partnership">Partnership Benefits</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#mission">Mission & Values</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Rainbow Rays Learning Centre Private Limited. All rights reserved. | Registered in Karnataka | Designed with <i class="fas fa-heart" style="color: #f87171"></i> in Hubli</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Slideshow functionality
+        let slideIndex = 0;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlides(slideIndex = n - 1);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+            
+            if (n >= slides.length) {slideIndex = 0}
+            if (n < 0) {slideIndex = slides.length - 1}
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+            
+            slides[slideIndex].style.display = "block";
+            dots[slideIndex].className += " active";
+        }
+
+        // Auto advance slides
+        setInterval(function() {
+            plusSlides(1);
+        }, 5000);
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            if (mainNav.classList.contains('active')) {
+                mobileMenuBtn.innerHTML = '<i class="fas fa-times"></i>';
+            } else {
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.service-card, .testimonial-card, .about-content, .partnership-card, .team-card, .engagement-card, .process-step, .value-card, .feature-item, .about-service-card');
+            
+            function checkScroll() {
+                animatedElements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+                    
+                    if (elementPosition < screenPosition) {
+                        element.style.opacity = 1;
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            }
+            
+            // Initialize elements as hidden
+            animatedElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'all 0.6s ease-out';
+            });
+            
+            window.addEventListener('scroll', checkScroll);
+            checkScroll(); // Check on initial load
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '8px 0';
+                document.querySelector('.logo-img').style.height = '60px';
+                document.querySelector('.logo-text').style.fontSize = '1.25rem';
+            } else {
+                header.style.padding = '16px 0';
+                document.querySelector('.logo-img').style.height = '80px';
+                document.querySelector('.logo-text').style.fontSize = '1.5rem';
+            }
+        });
+    </script>
+</body>
+</html>
